@@ -75,7 +75,7 @@ def test_sad_tone(monkeypatch):
 
 def test_live_mode_requires_key(monkeypatch):
     monkeypatch.setenv("MOCK_MODE", "false")
-    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    monkeypatch.delenv("GROQ_API_KEY", raising=False)
     response = client.post(
         "/api/chat",
         json={
@@ -105,7 +105,7 @@ def test_live_mode_uses_tone_prompt(monkeypatch, tone):
         return FakeModel()
 
     monkeypatch.setenv("MOCK_MODE", "false")
-    monkeypatch.setenv("OPENAI_API_KEY", "test-placeholder")
+    monkeypatch.setenv("GROQ_API_KEY", "test-placeholder")
     monkeypatch.setattr(llm, "init_chat_model", initialize)
     request = ChatRequest(
         messages=[{"role": "user", "content": "Hello"}],
@@ -124,13 +124,13 @@ def test_live_mode_uses_tone_prompt(monkeypatch, tone):
 def test_model_error_is_reported_without_provider_details(monkeypatch):
     import app.main as main
     import httpx
-    from openai import AuthenticationError
+    from groq import AuthenticationError
 
     async def failing_stream(request):
         raise AuthenticationError(
             "private provider details",
             response=httpx.Response(
-                401, request=httpx.Request("POST", "https://api.openai.com")
+                401, request=httpx.Request("POST", "https://api.groq.com")
             ),
             body=None,
         )

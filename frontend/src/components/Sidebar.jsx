@@ -146,7 +146,7 @@ export function Sidebar({ settings, onChange, mode }) {
       <div className="sidebar-footer">
         <span className="status-dot" />{" "}
         {mode === "live"
-          ? "OpenAI mode"
+          ? "Groq mode"
           : mode === "mock"
             ? "Mock mode"
             : "Checking model mode"}

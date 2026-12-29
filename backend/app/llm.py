@@ -13,11 +13,12 @@ def mock_mode_enabled() -> bool:
 
 
 def init_chat_model(temperature: float = 0.7):
-    from langchain.chat_models import init_chat_model as initialize
+    from langchain_groq import ChatGroq
 
-    return initialize(
-        os.environ.get("CHAT_MODEL", "openai:gpt-4o-mini"),
+    return ChatGroq(
+        model=os.getenv("GROQ_MODEL", "openai/gpt-oss-120b"),
         temperature=temperature,
+        max_retries=1,
     )
 
 
@@ -36,5 +37,5 @@ async def stream_reply(request: ChatRequest) -> AsyncIterator[str]:
         for message in request.messages
     )
     async for chunk in init_chat_model(request.temperature).astream(messages):
-        if isinstance(chunk.content, str):
+        if isinstance(chunk.content, str) and chunk.content:
             yield chunk.content

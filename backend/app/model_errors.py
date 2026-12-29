@@ -1,4 +1,4 @@
-from openai import (
+from groq import (
     APIConnectionError,
     APIStatusError,
     AuthenticationError,
@@ -8,13 +8,11 @@ from openai import (
 
 def model_error_message(error: Exception) -> str:
     if isinstance(error, AuthenticationError):
-        return (
-            "OpenAI rejected the API key. Check the backend's OPENAI_API_KEY setting."
-        )
+        return "Groq rejected the API key. Check the backend's GROQ_API_KEY setting."
     if isinstance(error, RateLimitError):
-        return "OpenAI's rate limit or quota was reached. Check your OpenAI usage and billing, then try again."
+        return "Groq's rate limit or quota was reached. Check your Groq usage limits and try again."
     if isinstance(error, APIConnectionError):
-        return "The backend could not connect to OpenAI. Please try again."
+        return "The backend could not connect to Groq. Please try again."
     if isinstance(error, APIStatusError):
-        return f"OpenAI returned HTTP {error.status_code}. Please check the model configuration."
+        return f"Groq returned HTTP {error.status_code}. Check the model configuration."
     return "The model could not respond. Please try again or check the backend logs."

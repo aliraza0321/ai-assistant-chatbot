@@ -52,7 +52,7 @@ export function Composer({ streaming, onSend, onStop, mode }) {
       </div>
       <div className="disclaimer">
         {mode === "live"
-          ? "Responses are generated using OpenAI."
+          ? "Responses are generated using Groq."
           : mode === "mock"
             ? "Mock mode uses preset responses."
             : "Model mode unavailable."}

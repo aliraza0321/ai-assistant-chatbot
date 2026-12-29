@@ -21,7 +21,7 @@ export async function streamChat(messages, settings, signal, onToken) {
     },
   );
   if (response.status === 503) {
-    throw new Error("OpenAI is not configured. Please contact the app owner.");
+    throw new Error("Groq is not configured. Please contact the app owner.");
   }
   if (!response.ok || !response.body) {
     throw new Error(

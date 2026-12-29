@@ -30,8 +30,8 @@ async def tones():
 
 @app.post("/api/chat")
 async def chat(request: ChatRequest):
-    if not mock_mode_enabled() and not os.getenv("OPENAI_API_KEY"):
-        raise HTTPException(status_code=503, detail="OpenAI is not configured.")
+    if not mock_mode_enabled() and not os.getenv("GROQ_API_KEY"):
+        raise HTTPException(status_code=503, detail="Groq is not configured.")
 
     async def events():
         try:
