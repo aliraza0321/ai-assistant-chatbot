@@ -119,3 +119,27 @@ def test_live_mode_uses_tone_prompt(monkeypatch, tone):
     assert "[DONE]" in response.text
     assert captured["temperature"] == 0.5
     assert captured["messages"][0].content == build_system_prompt(request)
+
+
+def test_model_error_is_reported_without_provider_details(monkeypatch):
+    import app.main as main
+    import httpx
+    from openai import AuthenticationError
+
+    async def failing_stream(request):
+        raise AuthenticationError(
+            "private provider details",
+            response=httpx.Response(
+                401, request=httpx.Request("POST", "https://api.openai.com")
+            ),
+            body=None,
+        )
+        yield ""
+
+    monkeypatch.setenv("MOCK_MODE", "true")
+    monkeypatch.setattr(main, "stream_reply", failing_stream)
+    response = client.post(
+        "/api/chat", json={"messages": [{"role": "user", "content": "Hello"}]}
+    )
+    assert "rejected the API key" in response.text
+    assert "private provider details" not in response.text
