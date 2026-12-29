@@ -61,16 +61,17 @@ def test_sad_tone(monkeypatch):
     request = ChatRequest(
         messages=[{"role": "user", "content": "What is an API?"}], tone="sad"
     )
-    assert "sadness" in build_system_prompt(request)
-    assert "sad" in mock_reply(request)
+    assert "calm warmth and empathy" in build_system_prompt(request)
+    assert "one step at a time" in mock_reply(request)
     response = client.post("/api/chat", json=request.model_dump())
     assert response.status_code == 200
-    assert "sad" in response.text
+    assert "manageable" not in response.text
+    assert "step" in response.text
     assert "data: [DONE]" in response.text
     generic = ChatRequest(
         messages=[{"role": "user", "content": "Explain a concept"}], tone="sad"
     )
-    assert "disappointing" in mock_reply(generic)
+    assert "What would feel most helpful" in mock_reply(generic)
 
 
 def test_live_mode_requires_key(monkeypatch):
@@ -143,3 +144,26 @@ def test_model_error_is_reported_without_provider_details(monkeypatch):
     )
     assert "rejected the API key" in response.text
     assert "private provider details" not in response.text
+
+
+@pytest.mark.parametrize(
+    ("tone", "preference"),
+    [
+        ("professional", "professional treatment"),
+        ("casual", "relaxed, friendly"),
+        ("sarcastic", "without mocking"),
+        ("technical", "technical explanations"),
+        ("eli5", "easy-to-understand"),
+        ("sad", "calm warmth and empathy"),
+        ("custom", "User preference: Use poetry"),
+    ],
+)
+def test_preferences_describe_how_to_treat_the_user(tone, preference):
+    request = ChatRequest(
+        messages=[{"role": "user", "content": "Help me understand this"}],
+        tone=tone,
+        custom_instruction="Use poetry",
+    )
+    prompt = build_system_prompt(request)
+    assert preference in prompt
+    assert "Answer the user's actual question" in prompt

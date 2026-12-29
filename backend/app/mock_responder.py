@@ -31,7 +31,7 @@ def mock_reply(request: ChatRequest) -> str:
             "casual": "An API is a friendly middleman between apps. You ask for something, and it brings back the data you need.",
             "sarcastic": "An API is how apps politely ask each other for things. Because apparently even software needs a waiter.",
             "technical": "An API defines a contract for interaction between software components. For example, an HTTP API exposes endpoints that accept requests and return structured responses.",
-            "sad": "An API is a way for software systems to communicate. It’s a little sad how easily we overlook the quiet work that keeps them connected.",
+            "sad": "An API is a way for software systems to communicate. We can take it one step at a time: one app asks another for information, and the other sends a response.",
             "eli5": "An API is like a restaurant menu and waiter. You pick something from the menu, and the waiter brings it from the kitchen.",
         }[tone]
         detail = (
@@ -45,11 +45,16 @@ def mock_reply(request: ChatRequest) -> str:
             "casual": "Let’s break it down",
             "sarcastic": "A wonderfully ambitious question",
             "technical": "A practical analysis starts here",
-            "sad": "It can be disappointing when this feels difficult, so let’s take it slowly",
+            "sad": "Let’s take this at a pace that feels manageable",
             "eli5": "Imagine we are learning this together",
         }[tone]
         body = f"{lead} for “{excerpt}”. The mock assistant demonstrates response styles and cannot research or reason about arbitrary topics."
-        detail = " Start by defining the goal, identifying the key concepts, and checking an example."
+        detail = (
+            " If you're feeling upset, we can focus on one small next step. "
+            "What would feel most helpful right now?"
+            if tone == "sad"
+            else " Start by defining the goal, identifying the key concepts, and checking an example."
+        )
         creative = (
             " Try picturing a concrete example, then follow it one step at a time."
         )

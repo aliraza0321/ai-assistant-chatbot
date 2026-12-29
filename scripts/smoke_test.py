@@ -86,7 +86,12 @@ def main():
                 stream = response.read().decode()
                 assert response.headers.get_content_type() == "text/event-stream"
                 assert "data: [DONE]" in stream
-                assert "sad" in stream
+                chunks = [
+                    json.loads(line[6:])["text"]
+                    for line in stream.splitlines()
+                    if line.startswith("data: {")
+                ]
+                assert "one step at a time" in "".join(chunks)
             print("Both servers started and the proxied Sad / Upset stream completed.")
         except Exception:
             logs.seek(0)

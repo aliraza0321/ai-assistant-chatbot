@@ -43,7 +43,7 @@ The included `render.yaml` also describes an optional Render backend deployment.
 
 ## Groq configuration
 
-Set `GROQ_API_KEY` in the backend environment. Optionally set `GROQ_MODEL` to an Groq LangChain model identifier such as `openai/gpt-oss-120b`. All tone presets use the same model with different system instructions. API usage is subject to Groq's limits and pricing.
+Set `GROQ_API_KEY` in the backend environment. Optionally set `GROQ_MODEL` to an Groq LangChain model identifier such as `openai/gpt-oss-120b`. All presets use the same model. Each selection describes how the assistant should respond to you. Sad / Upset requests a calm, supportive response, while the other presets adjust formality, humor, precision, or simplicity. API usage is subject to Groq's limits and pricing.
 
 For local tests without API usage, set `MOCK_MODE=true`. Never commit API keys to the repository.
 

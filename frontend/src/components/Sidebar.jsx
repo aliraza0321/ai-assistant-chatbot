@@ -13,43 +13,43 @@ const tones = [
     id: "professional",
     label: "Professional",
     icon: BriefcaseBusiness,
-    hint: "Clear and polished",
+    hint: "Treat me professionally",
   },
   {
     id: "casual",
     label: "Casual & Friendly",
     icon: Smile,
-    hint: "Warm and conversational",
+    hint: "Keep it friendly",
   },
   {
     id: "sarcastic",
     label: "Sarcastic",
     icon: Laugh,
-    hint: "Witty and playful",
+    hint: "Use playful humor",
   },
   {
     id: "technical",
     label: "Concise Technical",
     icon: Cpu,
-    hint: "Precise and direct",
+    hint: "Give me precise details",
   },
   {
     id: "eli5",
     label: "Explain Like I’m 5",
     icon: Baby,
-    hint: "Simple and accessible",
+    hint: "Explain it simply",
   },
   {
     id: "sad",
     label: "Sad / Upset",
     icon: Frown,
-    hint: "Subdued and emotional",
+    hint: "I’m upset; respond supportively",
   },
   {
     id: "custom",
     label: "Custom tone",
     icon: SlidersHorizontal,
-    hint: "Your own instructions",
+    hint: "Describe how to respond",
   },
 ];
 export const toneLabel = (tone) =>
@@ -65,7 +65,7 @@ export function Sidebar({ settings, onChange, mode }) {
         <span>Response settings</span>
       </div>
       <section>
-        <div className="section-label">TONE PRESET</div>
+        <div className="section-label">RESPONSE PREFERENCE</div>
         <div className="tone-list">
           {tones.map(({ id, label, icon: Icon, hint }) => (
             <button
@@ -91,7 +91,7 @@ export function Sidebar({ settings, onChange, mode }) {
           <textarea
             className="custom-input"
             aria-label="Custom tone instructions"
-            placeholder="Describe your preferred tone…"
+            placeholder="Describe how you would like me to respond…"
             value={settings.custom_instruction}
             onChange={(e) =>
               onChange({ ...settings, custom_instruction: e.target.value })

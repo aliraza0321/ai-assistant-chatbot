@@ -51,7 +51,9 @@ export default function App() {
             </button>
             <div>
               <strong>Chat session</strong>
-              <small>Current tone · {toneLabel(chat.settings.tone)}</small>
+              <small>
+                Response preference · {toneLabel(chat.settings.tone)}
+              </small>
             </div>
             <span className="tone-badge">
               <Sparkles size={13} /> {toneLabel(chat.settings.tone)}
