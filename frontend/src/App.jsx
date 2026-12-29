@@ -34,7 +34,11 @@ export default function App() {
       </header>
       <div className="workspace">
         {sidebarOpen && (
-          <Sidebar settings={chat.settings} onChange={chat.setSettings} />
+          <Sidebar
+            settings={chat.settings}
+            onChange={chat.setSettings}
+            mode={chat.mode}
+          />
         )}
         <main className="main-panel">
           <div className="chat-header">
@@ -60,6 +64,7 @@ export default function App() {
             </div>
           )}
           <Composer
+            mode={chat.mode}
             streaming={chat.streaming}
             onSend={chat.send}
             onStop={chat.stop}

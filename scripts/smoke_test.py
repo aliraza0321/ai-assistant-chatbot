@@ -1,6 +1,7 @@
 """Run a local end-to-end smoke test against both development servers."""
 
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -46,6 +47,7 @@ def main():
                     "8000",
                 ],
                 cwd=ROOT / "backend",
+                env={**os.environ, "MOCK_MODE": "true"},
                 stdout=logs,
                 stderr=logs,
             )

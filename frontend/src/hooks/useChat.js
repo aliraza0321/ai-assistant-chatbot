@@ -16,6 +16,22 @@ export function useChat() {
     ...defaults,
     ...readStorage("tone-studio.settings", {}),
   }));
+  const [mode, setMode] = useState("loading");
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch((import.meta.env.VITE_API_URL || "") + "/api/config", {
+      signal: controller.signal,
+    })
+      .then((response) => {
+        if (!response.ok) throw new Error("Configuration unavailable");
+        return response.json();
+      })
+      .then((config) => setMode(config.mode))
+      .catch(() => {
+        if (!controller.signal.aborted) setMode("unknown");
+      });
+    return () => controller.abort();
+  }, []);
   const [streaming, setStreaming] = useState(false);
   const [error, setError] = useState("");
   const controller = useRef(null);
@@ -78,6 +94,7 @@ export function useChat() {
   }
   return {
     messages,
+    mode,
     settings,
     setSettings,
     streaming,

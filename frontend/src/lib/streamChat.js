@@ -20,6 +20,9 @@ export async function streamChat(messages, settings, signal, onToken) {
       }),
     },
   );
+  if (response.status === 503) {
+    throw new Error("OpenAI is not configured. Please contact the app owner.");
+  }
   if (!response.ok || !response.body) {
     throw new Error(
       "Unable to start the response. Please check the backend and try again.",
@@ -45,7 +48,11 @@ export async function streamChat(messages, settings, signal, onToken) {
           completed = true;
           break;
         }
-        if (data) onToken(JSON.parse(data).text);
+        if (data) {
+          const event = JSON.parse(data);
+          if (event.error) throw new Error(event.error);
+          if (typeof event.text === "string") onToken(event.text);
+        }
       }
       if (done) break;
     }

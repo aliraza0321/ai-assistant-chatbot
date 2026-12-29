@@ -1,3 +1,6 @@
+from types import SimpleNamespace
+
+import pytest
 from fastapi.testclient import TestClient
 from app.main import app
 from app.schemas import ChatRequest
@@ -68,3 +71,51 @@ def test_sad_tone(monkeypatch):
         messages=[{"role": "user", "content": "Explain a concept"}], tone="sad"
     )
     assert "disappointing" in mock_reply(generic)
+
+
+def test_live_mode_requires_key(monkeypatch):
+    monkeypatch.setenv("MOCK_MODE", "false")
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    response = client.post(
+        "/api/chat",
+        json={
+            "messages": [{"role": "user", "content": "Hello"}],
+            "tone": "professional",
+        },
+    )
+    assert response.status_code == 503
+
+
+@pytest.mark.parametrize(
+    "tone",
+    ["professional", "casual", "sarcastic", "technical", "eli5", "sad", "custom"],
+)
+def test_live_mode_uses_tone_prompt(monkeypatch, tone):
+    import app.llm as llm
+
+    captured = {}
+
+    class FakeModel:
+        async def astream(self, messages):
+            captured["messages"] = messages
+            yield SimpleNamespace(content="Live response")
+
+    def initialize(temperature):
+        captured["temperature"] = temperature
+        return FakeModel()
+
+    monkeypatch.setenv("MOCK_MODE", "false")
+    monkeypatch.setenv("OPENAI_API_KEY", "test-placeholder")
+    monkeypatch.setattr(llm, "init_chat_model", initialize)
+    request = ChatRequest(
+        messages=[{"role": "user", "content": "Hello"}],
+        tone=tone,
+        custom_instruction="Use poetry",
+        temperature=0.5,
+    )
+    response = client.post("/api/chat", json=request.model_dump())
+    assert response.status_code == 200
+    assert "Live response" in response.text
+    assert "[DONE]" in response.text
+    assert captured["temperature"] == 0.5
+    assert captured["messages"][0].content == build_system_prompt(request)

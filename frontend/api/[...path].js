@@ -7,7 +7,7 @@ export default async function handler(req, res) {
     return res.status(503).json({ error: "BACKEND_URL is not configured" });
   const url = new URL(req.url, "http://localhost");
   const path = url.pathname;
-  if (!["/api/chat", "/api/health", "/api/tones"].includes(path))
+  if (!["/api/chat", "/api/health", "/api/tones", "/api/config"].includes(path))
     return res.status(404).end();
   try {
     const upstream = await fetch(base.replace(/\/$/, "") + path, {

@@ -57,7 +57,7 @@ export const toneLabel = (tone) =>
 /**
  * @param {{settings: import("../types").Settings, onChange: (settings: import("../types").Settings) => void}} props
  */
-export function Sidebar({ settings, onChange }) {
+export function Sidebar({ settings, onChange, mode }) {
   return (
     <aside className="sidebar">
       <div className="sidebar-title">
@@ -144,7 +144,12 @@ export function Sidebar({ settings, onChange }) {
         </div>
       </section>
       <div className="sidebar-footer">
-        <span className="status-dot" /> Mock mode ready
+        <span className="status-dot" />{" "}
+        {mode === "live"
+          ? "OpenAI mode"
+          : mode === "mock"
+            ? "Mock mode"
+            : "Checking model mode"}
       </div>
     </aside>
   );
