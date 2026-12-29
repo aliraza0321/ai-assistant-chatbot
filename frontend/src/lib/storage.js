@@ -1,13 +1,12 @@
-export function readStorage<T>(key: string, fallback: T): T {
+export function readStorage(key, fallback) {
   try {
     const value = localStorage.getItem(key);
-    return value ? (JSON.parse(value) as T) : fallback;
+    return value ? JSON.parse(value) : fallback;
   } catch {
     return fallback;
   }
 }
-
-export function writeStorage(key: string, value: unknown) {
+export function writeStorage(key, value) {
   try {
     localStorage.setItem(key, JSON.stringify(value));
   } catch {

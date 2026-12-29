@@ -2,8 +2,7 @@ import { useState } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { Bot, UserRound, Copy, Check } from "lucide-react";
-import type { Message } from "../types";
-export function MessageBubble({ message }: { message: Message }) {
+export function MessageBubble({ message }) {
   const [copied, setCopied] = useState(false);
   async function copy() {
     try {
@@ -35,14 +34,9 @@ export function MessageBubble({ message }: { message: Message }) {
                 <div className="code-block">
                   <button
                     onClick={async () => {
-                      const el = document.createElement("div");
-                      void el;
                       try {
                         await navigator.clipboard.writeText(
-                          String(
-                            (children as { props?: { children?: string } })
-                              ?.props?.children || "",
-                          ),
+                          String(children?.props?.children || ""),
                         );
                       } catch {
                         /* clipboard unavailable */

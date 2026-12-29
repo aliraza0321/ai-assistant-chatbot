@@ -8,7 +8,6 @@ import {
   SlidersHorizontal,
   Sparkles,
 } from "lucide-react";
-import type { Settings, Tone, Length } from "../types";
 const tones = [
   {
     id: "professional",
@@ -52,16 +51,13 @@ const tones = [
     icon: SlidersHorizontal,
     hint: "Your own instructions",
   },
-] as const;
-export const toneLabel = (tone: Tone) =>
+];
+export const toneLabel = (tone) =>
   tones.find((t) => t.id === tone)?.label || "Professional";
-export function Sidebar({
-  settings,
-  onChange,
-}: {
-  settings: Settings;
-  onChange: (s: Settings) => void;
-}) {
+/**
+ * @param {{settings: import("../types").Settings, onChange: (settings: import("../types").Settings) => void}} props
+ */
+export function Sidebar({ settings, onChange }) {
   return (
     <aside className="sidebar">
       <div className="sidebar-title">
@@ -136,7 +132,7 @@ export function Sidebar({
         </div>
         <div className="length-label">Response length</div>
         <div className="segments">
-          {(["short", "medium", "long"] as Length[]).map((length) => (
+          {["short", "medium", "long"].map((length) => (
             <button
               key={length}
               className={settings.length === length ? "active" : ""}

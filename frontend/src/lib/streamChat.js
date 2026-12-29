@@ -1,11 +1,11 @@
-import type { Message, Settings } from "../types";
-
-export async function streamChat(
-  messages: Message[],
-  settings: Settings,
-  signal: AbortSignal,
-  onToken: (token: string) => void,
-) {
+/**
+ * Stream an assistant response from the chat endpoint.
+ * @param {import("../types").Message[]} messages
+ * @param {import("../types").Settings} settings
+ * @param {AbortSignal} signal
+ * @param {(token: string) => void} onToken
+ */
+export async function streamChat(messages, settings, signal, onToken) {
   const response = await fetch(
     (import.meta.env.VITE_API_URL || "") + "/api/chat",
     {
@@ -20,37 +20,32 @@ export async function streamChat(
       }),
     },
   );
-
   if (!response.ok || !response.body) {
     throw new Error(
       "Unable to start the response. Please check the backend and try again.",
     );
   }
-
   const reader = response.body.getReader();
   const decoder = new TextDecoder();
   let buffer = "";
   let completed = false;
-
   try {
     while (!completed) {
       const { value, done } = await reader.read();
       buffer += decoder.decode(value, { stream: !done });
       const frames = buffer.split(/\r?\n\r?\n/);
       buffer = frames.pop() || "";
-
       for (const frame of frames) {
         const data = frame
           .split(/\r?\n/)
           .filter((line) => line.startsWith("data:"))
           .map((line) => line.slice(5).trimStart())
           .join("\n");
-
         if (data === "[DONE]") {
           completed = true;
           break;
         }
-        if (data) onToken(JSON.parse(data).text as string);
+        if (data) onToken(JSON.parse(data).text);
       }
       if (done) break;
     }

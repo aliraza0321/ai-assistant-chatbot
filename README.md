@@ -3,7 +3,7 @@
 **Live app:** [Open Tone Studio](https://ai-assistant-chatbot-omega.vercel.app)  
 **Live API:** [Health endpoint](https://ai-assistant-chatbot-api.vercel.app/api/health)
 
-A tone-adaptive chat workspace with React, Vite, Tailwind CSS and FastAPI. The default mock engine runs locally without an API key. It demonstrates seven styles, response length, and streamed output. Mock responses are deterministic demonstrations and cannot answer arbitrary questions.
+A tone-adaptive chat workspace with React with JavaScript and JSX, Vite, Tailwind CSS and FastAPI. The default mock engine runs locally without an API key. It demonstrates seven styles, response length, and streamed output. Mock responses are deterministic demonstrations and cannot answer arbitrary questions.
 
 ## Run locally
 

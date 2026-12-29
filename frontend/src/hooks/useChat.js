@@ -1,47 +1,40 @@
 import { useEffect, useRef, useState } from "react";
-import type { Message, Settings } from "../types";
 import { readStorage, writeStorage } from "../lib/storage";
 import { streamChat } from "../lib/streamChat";
-
-const defaults: Settings = {
+/** @type {import("../types").Settings} */
+const defaults = {
   tone: "professional",
   custom_instruction: "",
   temperature: 0.7,
   length: "medium",
 };
-
 export function useChat() {
-  const [messages, setMessages] = useState<Message[]>(() =>
+  const [messages, setMessages] = useState(() =>
     readStorage("tone-studio.messages", []),
   );
-  const [settings, setSettings] = useState<Settings>(() => ({
+  const [settings, setSettings] = useState(() => ({
     ...defaults,
-    ...readStorage<Partial<Settings>>("tone-studio.settings", {}),
+    ...readStorage("tone-studio.settings", {}),
   }));
   const [streaming, setStreaming] = useState(false);
   const [error, setError] = useState("");
-  const controller = useRef<AbortController | null>(null);
-
+  const controller = useRef(null);
   useEffect(() => writeStorage("tone-studio.messages", messages), [messages]);
   useEffect(() => writeStorage("tone-studio.settings", settings), [settings]);
   useEffect(() => () => controller.current?.abort(), []);
-
   function stop() {
     controller.current?.abort();
   }
-
   function clear() {
     stop();
     setMessages([]);
     setError("");
   }
-
-  async function send(input: string) {
+  async function send(input) {
     const content = input.trim();
     if (!content || controller.current) return;
-
-    const user: Message = { id: crypto.randomUUID(), role: "user", content };
-    const assistant: Message = {
+    const user = { id: crypto.randomUUID(), role: "user", content };
+    const assistant = {
       id: crypto.randomUUID(),
       role: "assistant",
       content: "",
@@ -52,7 +45,6 @@ export function useChat() {
     setMessages([...history, assistant]);
     setStreaming(true);
     setError("");
-
     try {
       await streamChat(history, settings, abort.signal, (token) => {
         setMessages((current) =>
@@ -84,7 +76,6 @@ export function useChat() {
       }
     }
   }
-
   return {
     messages,
     settings,

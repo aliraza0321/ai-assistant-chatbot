@@ -1,14 +1,6 @@
 import { useState } from "react";
 import { ArrowUp, Square } from "lucide-react";
-export function Composer({
-  streaming,
-  onSend,
-  onStop,
-}: {
-  streaming: boolean;
-  onSend: (s: string) => void;
-  onStop: () => void;
-}) {
+export function Composer({ streaming, onSend, onStop }) {
   const [draft, setDraft] = useState("");
   function submit() {
     if (draft.trim() && !streaming) {

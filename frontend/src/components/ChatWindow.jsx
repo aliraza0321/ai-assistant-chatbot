@@ -6,7 +6,6 @@ import {
   MessageCircle,
   BookOpen,
 } from "lucide-react";
-import type { Message } from "../types";
 import { MessageBubble } from "./MessageBubble";
 const suggestions = [
   { icon: Code2, title: "Explain an API", prompt: "What is an API?" },
@@ -26,14 +25,8 @@ const suggestions = [
     prompt: "Explain how machine learning works.",
   },
 ];
-export function ChatWindow({
-  messages,
-  onSuggest,
-}: {
-  messages: Message[];
-  onSuggest: (s: string) => void;
-}) {
-  const end = useRef<HTMLDivElement>(null);
+export function ChatWindow({ messages, onSuggest }) {
+  const end = useRef(null);
   useEffect(() => {
     if (messages.length)
       end.current?.scrollIntoView({ behavior: "smooth", block: "end" });
