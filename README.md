@@ -1,5 +1,8 @@
 # Tone Studio
 
+**Live app:** [Open Tone Studio](https://ai-assistant-chatbot-omega.vercel.app)  
+**Live API:** [Health endpoint](https://ai-assistant-chatbot-api.vercel.app/api/health)
+
 A tone-adaptive chat workspace with React, Vite, Tailwind CSS and FastAPI. The default mock engine runs locally without an API key. It demonstrates seven styles, response length, and streamed output. Mock responses are deterministic demonstrations and cannot answer arbitrary questions.
 
 ## Run locally
@@ -29,7 +32,14 @@ From backend, run `.\.venv\Scripts\python -m pytest`. From frontend, run `npm ru
 
 ## Deployment
 
-The included render.yaml describes a mock-mode Render service. The frontend can be built with `npm run build` and served from dist. For Vercel, set the project root to frontend and configure BACKEND_URL to the deployed Render service URL. The included serverless function forwards /api requests and streams responses. This requires a deployed backend URL. Alternatively set VITE_API_URL to the backend base URL at build time when your hosting setup supports cross-origin requests. The Vercel configuration supplies build settings only.
+The frontend and FastAPI backend are deployed as separate Vercel projects.
+
+- [Frontend](https://ai-assistant-chatbot-omega.vercel.app) uses the `frontend` root directory.
+- [Backend](https://ai-assistant-chatbot-api.vercel.app/api/health) uses the `backend` root directory.
+
+Set `BACKEND_URL` in the frontend project to the backend's base URL. The included serverless function forwards `/api` requests and streams responses. Mock mode is enabled by default and needs no API key.
+
+The included `render.yaml` also describes an optional Render backend deployment.
 
 ## Optional live model
 
