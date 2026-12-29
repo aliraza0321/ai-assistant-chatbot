@@ -1,0 +1,50 @@
+.main-panel {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: radial-gradient(
+    ellipse at 50% 33%,
+    #222034 0%,
+    #181923 52%,
+    #151620 100%
+  );
+}
+.chat-header {
+  height: 66px;
+  flex-shrink: 0;
+  border-bottom: 1px solid #2b2c3b;
+  padding: 0 26px;
+  gap: 11px;
+  background: #191a25aa;
+}
+.toggle {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  color: #aaa7c2;
+}
+.chat-header strong,
+.chat-header small {
+  display: block;
+}
+.chat-header strong {
+  font-size: 14px;
+}
+.chat-header small {
+  font-size: 11px;
+  color: #9694ad;
+  margin-top: 3px;
+}
+.tone-badge {
+  margin-left: auto;
+  gap: 6px;
+  border: 1px solid #443863;
+  background: #2b243e;
+  color: #c7b5ff;
+  border-radius: 20px;
+  padding: 6px 10px;
+  font-size: 11px;
+  font-weight: 600;
+}

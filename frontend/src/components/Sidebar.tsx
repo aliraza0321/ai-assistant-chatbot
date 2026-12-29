@@ -1,0 +1,155 @@
+import {
+  BriefcaseBusiness,
+  Smile,
+  Laugh,
+  Cpu,
+  Baby,
+  Frown,
+  SlidersHorizontal,
+  Sparkles,
+} from "lucide-react";
+import type { Settings, Tone, Length } from "../types";
+const tones = [
+  {
+    id: "professional",
+    label: "Professional",
+    icon: BriefcaseBusiness,
+    hint: "Clear and polished",
+  },
+  {
+    id: "casual",
+    label: "Casual & Friendly",
+    icon: Smile,
+    hint: "Warm and conversational",
+  },
+  {
+    id: "sarcastic",
+    label: "Sarcastic",
+    icon: Laugh,
+    hint: "Witty and playful",
+  },
+  {
+    id: "technical",
+    label: "Concise Technical",
+    icon: Cpu,
+    hint: "Precise and direct",
+  },
+  {
+    id: "eli5",
+    label: "Explain Like I’m 5",
+    icon: Baby,
+    hint: "Simple and accessible",
+  },
+  {
+    id: "sad",
+    label: "Sad / Upset",
+    icon: Frown,
+    hint: "Subdued and emotional",
+  },
+  {
+    id: "custom",
+    label: "Custom tone",
+    icon: SlidersHorizontal,
+    hint: "Your own instructions",
+  },
+] as const;
+export const toneLabel = (tone: Tone) =>
+  tones.find((t) => t.id === tone)?.label || "Professional";
+export function Sidebar({
+  settings,
+  onChange,
+}: {
+  settings: Settings;
+  onChange: (s: Settings) => void;
+}) {
+  return (
+    <aside className="sidebar">
+      <div className="sidebar-title">
+        <SlidersHorizontal size={17} />
+        <span>Response settings</span>
+      </div>
+      <section>
+        <div className="section-label">TONE PRESET</div>
+        <div className="tone-list">
+          {tones.map(({ id, label, icon: Icon, hint }) => (
+            <button
+              key={id}
+              className={
+                "tone-option " + (settings.tone === id ? "selected" : "")
+              }
+              onClick={() => onChange({ ...settings, tone: id })}
+              aria-pressed={settings.tone === id}
+            >
+              <span className="tone-icon">
+                <Icon size={18} />
+              </span>
+              <span className="tone-text">
+                <strong>{label}</strong>
+                <small>{hint}</small>
+              </span>
+              <span className="radio-dot" />
+            </button>
+          ))}
+        </div>
+        {settings.tone === "custom" && (
+          <textarea
+            className="custom-input"
+            aria-label="Custom tone instructions"
+            placeholder="Describe your preferred tone…"
+            value={settings.custom_instruction}
+            onChange={(e) =>
+              onChange({ ...settings, custom_instruction: e.target.value })
+            }
+          />
+        )}
+      </section>
+      <section className="adjustments">
+        <div className="section-label">ADJUSTMENTS</div>
+        <div className="setting-row">
+          <label htmlFor="temperature">
+            <Sparkles size={16} /> Creativity
+          </label>
+          <span className="value">{settings.temperature.toFixed(1)}</span>
+        </div>
+        <input
+          id="temperature"
+          type="range"
+          min="0"
+          max="2"
+          step="0.1"
+          value={settings.temperature}
+          onChange={(e) =>
+            onChange({ ...settings, temperature: Number(e.target.value) })
+          }
+          style={{
+            background:
+              "linear-gradient(to right, #8b6cf6 " +
+              settings.temperature * 50 +
+              "%, #323448 " +
+              settings.temperature * 50 +
+              "%)",
+          }}
+        />
+        <div className="range-labels">
+          <span>Precise</span>
+          <span>Creative</span>
+        </div>
+        <div className="length-label">Response length</div>
+        <div className="segments">
+          {(["short", "medium", "long"] as Length[]).map((length) => (
+            <button
+              key={length}
+              className={settings.length === length ? "active" : ""}
+              onClick={() => onChange({ ...settings, length })}
+            >
+              {length}
+            </button>
+          ))}
+        </div>
+      </section>
+      <div className="sidebar-footer">
+        <span className="status-dot" /> Mock mode ready
+      </div>
+    </aside>
+  );
+}

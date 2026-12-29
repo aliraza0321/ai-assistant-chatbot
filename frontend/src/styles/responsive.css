@@ -1,0 +1,60 @@
+@media (max-width: 760px) {
+  .topbar {
+    padding: 0 15px;
+    height: 60px;
+  }
+  .live-badge {
+    display: none;
+  }
+  .sidebar {
+    width: 235px;
+    padding: 16px 12px;
+    gap: 16px;
+  }
+  .chat-header {
+    padding: 0 12px;
+  }
+  .tone-badge {
+    display: none;
+  }
+  .welcome h1 {
+    letter-spacing: -1.5px;
+  }
+  .suggestions {
+    grid-template-columns: 1fr;
+  }
+  .suggestions button {
+    padding: 11px;
+  }
+  .suggestion-label {
+    margin-top: 20px;
+  }
+}
+@media (max-width: 560px) {
+  .workspace {
+    position: relative;
+  }
+  .sidebar {
+    position: absolute;
+    z-index: 2;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    box-shadow: 8px 0 22px #08081177;
+  }
+  .brand small {
+    display: none;
+  }
+  .welcome {
+    padding: 20px 0;
+  }
+  .hero-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    margin-bottom: 10px;
+  }
+  .composer-bottom span {
+    font-size: 10px;
+  }
+}
